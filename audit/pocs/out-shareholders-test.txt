@@ -1,0 +1,12 @@
+PASS | S1 | valid 50/50 accepted (baseline) | 5000/5000
+PASS | S2 | FRACTIONAL bps accepted (6000.5 + 3999.5 = 10000) | 6000.5/3999.5 -> passed downstream as non-integers
+PASS | S3 | BOOLEAN bps accepted: Number(true)=1 (9999 + true = 10000) | 9WzD:9999(number) 5Q54:1(number)
+PASS | S4 | STRING bps accepted via Number(): "5000" | 5000/5000
+PASS | S5 | hex-string bps accepted: Number("0x1388")=5000 | 5000/5000
+REJ  | S6 | total 9999 rejected | Shareholder bps must total exactly 10000 (100%), got 9999
+REJ  | S7 | duplicate address rejected | Shareholder 1: duplicate address "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM"
+REJ  | S8 | 11 shareholders rejected | Maximum 10 shareholders allowed
+REJ  | S9 | negative bps rejected | Shareholder 1: "bps" must be a positive number
+
+--- downstream encoding (pump-sdk 1.33.0, same as swap lock) ---
+pump-sdk load failed
