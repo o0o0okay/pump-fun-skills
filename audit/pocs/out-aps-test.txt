@@ -1,0 +1,14 @@
+PASS | T1 | getInvoiceIdPDA deterministic and matches documented seed layout/program | pda=7vdWcPFyZZpF6FrYRQm2DNqTFHYC7VUiJVzCeJkRkYoG bump=254
+PASS | T2 | HTTP 200 + all 7 fields match -> true
+PASS | T3 | HTTP 200 + single mismatching field -> false for all 7 fields
+FAIL | T4 | HTTP non-200 + no Connection -> returns false (per SKILL.md) | THREW: Connection is required (actual SDK behavior differs from SKILL.md documentation)
+PASS | T5 | RPC fallback ignores FAILED tx (meta.err) even with matching event log | returned false
+PASS | T6 | RPC fallback validates successful tx with matching event -> true | returned true
+PASS | T7 | RPC fallback rejects event with mismatched amount -> false | returned false
+PASS | T8 | HTTP 200 + mismatch -> false, RPC fallback NOT consulted | returned false, rpcTouched=false
+PASS | T9 | HTTP 200 match -> true with NO connection and NO on-chain check (API oracle trusted) | returned true
+PASS | T10 | environment selects verification API base | mainnet=https://fun-block.pump.fun/agents/invoice-id devnet=https://blockchain-client.internal.pump.fun/agents/invoice-id
+PASS | T11 | RPC fallback validates without any cluster/genesis check (D7 mechanism: a payment visible on the supplied connection (e.g. devnet) is credited while environment=mainnet) | returned true
+
+=== SUMMARY ===
+total=11 pass=10 fail=1
